@@ -1,0 +1,6 @@
+Async Alembic environment for the AI SRE backend.
+
+Common commands (run from backend/, with the DB up via `docker compose up -d db`):
+    alembic upgrade head
+    alembic revision --autogenerate -m "message"
+    alembic downgrade -1

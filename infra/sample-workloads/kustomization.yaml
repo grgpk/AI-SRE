@@ -1,0 +1,13 @@
+# Seed workloads that give the collector a realistic, varied inventory.
+# Apply with:  kubectl apply -k infra/sample-workloads
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespaces.yaml
+  - shop-frontend.yaml
+  - shop-api.yaml
+  - shop-broken.yaml
+  - platform-redis.yaml
+  - platform-postgres.yaml
+  - cronjob.yaml
+  - networkpolicy.yaml
