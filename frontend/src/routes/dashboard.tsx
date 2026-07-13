@@ -134,7 +134,7 @@ export function DashboardPage() {
                   <span className="w-40 shrink-0 truncate text-sm text-muted">{kind}</span>
                   <span className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-elevated">
                     <span
-                      className="absolute inset-y-0 left-0 rounded-full bg-signal/70"
+                      className="absolute inset-y-0 left-0 rounded-full bg-signal"
                       style={{ width: `${pct}%` }}
                     />
                   </span>

@@ -14,6 +14,7 @@ export default {
         muted: "var(--muted)",
         dim: "var(--dim)",
         signal: "var(--signal)",
+        "signal-fg": "var(--signal-fg)",
         "signal-glow": "var(--signal-glow)",
         "signal-deep": "var(--signal-deep)",
         ok: "var(--ok)",
@@ -28,7 +29,7 @@ export default {
         DEFAULT: "var(--hairline)",
       },
       boxShadow: {
-        panel: "0 1px 0 0 rgba(255,255,255,0.02) inset, 0 8px 24px -12px rgba(0,0,0,0.6)",
+        panel: "var(--panel-shadow)",
         glow: "0 0 0 1px var(--signal-deep), 0 0 20px -4px var(--signal-glow)",
       },
       keyframes: {

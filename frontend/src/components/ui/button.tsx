@@ -8,7 +8,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         signal:
-          "bg-signal font-semibold text-bg hover:brightness-110 shadow-[0_0_18px_-6px_var(--signal-glow)]",
+          "bg-signal font-semibold text-signal-fg hover:brightness-110 shadow-[0_0_18px_-6px_var(--signal-glow)]",
         outline:
           "border border-line bg-elevated/60 text-foreground hover:border-signal/50 hover:bg-elevated hover:text-signal",
         ghost: "text-muted hover:bg-elevated hover:text-foreground",

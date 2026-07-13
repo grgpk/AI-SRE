@@ -15,6 +15,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useSelectedCluster } from "@/components/cluster-context";
+import { ThemeToggle } from "@/components/theme";
 import { timeAgo } from "@/lib/utils";
 
 const NAV = [
@@ -214,6 +215,8 @@ export function Layout() {
               </div>
             ) : null}
             <ClusterSelect clusters={clusters} />
+            <div className="h-5 w-px bg-hairline" />
+            <ThemeToggle />
           </div>
         </header>
         <main className="min-h-0 min-w-0 flex-1 overflow-auto px-8 py-7">

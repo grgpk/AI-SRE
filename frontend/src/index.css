@@ -2,8 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Dark is the default identity; light overrides below. */
 :root {
-  color-scheme: dark; /* native controls (select, options, scrollbars) render dark */
+  color-scheme: dark;
   --bg: #090d13;
   --panel: #0f151e;
   --elevated: #141c27;
@@ -13,16 +14,43 @@
   --muted: #8695a8;
   --dim: #566173;
   --signal: #22d3ee;
+  --signal-fg: #090d13;
   --signal-glow: rgba(103, 232, 249, 0.5);
   --signal-deep: rgba(34, 211, 238, 0.35);
   --ok: #34d399;
   --warn: #fbbf24;
   --crit: #fb7185;
+  --panel-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.02) inset, 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f5f8;
+  --panel: #ffffff;
+  --elevated: #eef1f5;
+  --hairline: rgba(15, 23, 42, 0.09);
+  --line: #d4dbe4;
+  --text: #0f1720;
+  --muted: #55637a;
+  --dim: #8793a5;
+  --signal: #0e7490;
+  --signal-fg: #ffffff;
+  --signal-glow: rgba(14, 116, 144, 0.3);
+  --signal-deep: rgba(14, 116, 144, 0.22);
+  --ok: #059669;
+  --warn: #b45309;
+  --crit: #e11d48;
+  --panel-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 10px 24px -16px rgba(15, 23, 42, 0.2);
 }
 
 @layer base {
   * {
     border-color: var(--hairline);
+    /* Smooth cross-fade when the theme flips. */
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
   }
 
   html,
@@ -38,7 +66,7 @@
     -webkit-font-smoothing: antialiased;
     /* Faint console grid + a radial signal wash top-left. */
     background-image:
-      radial-gradient(900px 500px at 0% -5%, rgba(34, 211, 238, 0.06), transparent 60%),
+      radial-gradient(900px 500px at 0% -5%, var(--signal-deep), transparent 60%),
       linear-gradient(var(--hairline) 1px, transparent 1px),
       linear-gradient(90deg, var(--hairline) 1px, transparent 1px);
     background-size:
@@ -48,17 +76,15 @@
   }
 
   ::selection {
-    background: var(--signal-deep);
-    color: #fff;
+    background: var(--signal);
+    color: var(--signal-fg);
   }
 
-  /* Focus visibility floor. */
   :focus-visible {
     outline: 2px solid var(--signal);
     outline-offset: 2px;
   }
 
-  /* Scrollbars tuned to the console. */
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
@@ -69,7 +95,7 @@
     border: 2px solid var(--bg);
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #2b3a4d;
+    background: var(--dim);
   }
 }
 

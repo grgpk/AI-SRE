@@ -1,9 +1,11 @@
 import { Github, Radar } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/theme";
 
 export function LoginPage() {
   return (
     <div className="relative flex h-full items-center justify-center overflow-hidden px-6">
+      <ThemeToggle className="absolute right-4 top-4" />
       {/* ambient radar wash */}
       <div
         aria-hidden
