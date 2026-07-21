@@ -142,3 +142,28 @@
     display: none;
   }
 }
+
+/* React Flow (topology graph) — align its chrome with the console theme. */
+.react-flow__controls {
+  box-shadow: var(--panel-shadow);
+  border: 1px solid var(--hairline);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+.react-flow__controls-button {
+  background: var(--panel);
+  border-bottom: 1px solid var(--hairline);
+  color: var(--muted);
+}
+.react-flow__controls-button:hover {
+  background: var(--elevated);
+}
+.react-flow__controls-button svg {
+  fill: currentColor;
+}
+.react-flow__edge-path {
+  transition: opacity 0.15s ease;
+}
+.react-flow__attribution {
+  display: none;
+}

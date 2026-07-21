@@ -9,6 +9,7 @@ import { LoginPage } from "@/routes/login";
 import { DashboardPage } from "@/routes/dashboard";
 import { ClustersPage } from "@/routes/clusters";
 import { InventoryPage } from "@/routes/inventory";
+import { GraphPage } from "@/routes/graph";
 
 const rootRoute = createRootRoute({ component: Outlet });
 
@@ -41,10 +42,15 @@ const inventoryRoute = createRoute({
   path: "/inventory",
   component: InventoryPage,
 });
+const graphRoute = createRoute({
+  getParentRoute: () => appRoute,
+  path: "/graph",
+  component: GraphPage,
+});
 
 const routeTree = rootRoute.addChildren([
   loginRoute,
-  appRoute.addChildren([dashboardRoute, clustersRoute, inventoryRoute]),
+  appRoute.addChildren([dashboardRoute, clustersRoute, inventoryRoute, graphRoute]),
 ]);
 
 export const router = createRouter({ routeTree });

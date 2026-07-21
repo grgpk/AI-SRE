@@ -82,6 +82,31 @@ export interface InventorySummary {
   broken_pods: Resource[];
 }
 
+export interface GraphNode {
+  id: string;
+  kind: string;
+  name: string;
+  namespace: string | null;
+  healthy: boolean | null;
+  status_summary: string | null;
+}
+
+export type EdgeKind = "owns" | "routes" | "selects" | "uses";
+
+export interface GraphEdge {
+  id: string;
+  source: string;
+  target: string;
+  kind: EdgeKind;
+}
+
+export interface GraphResponse {
+  cluster_id: number;
+  namespaces: string[];
+  nodes: GraphNode[];
+  edges: GraphEdge[];
+}
+
 // ---- endpoints ----
 export const api = {
   me: () => request<User>("/auth/me"),
@@ -102,5 +127,11 @@ export const api = {
     q.set("limit", String(params.limit ?? 50));
     q.set("offset", String(params.offset ?? 0));
     return request<ResourcePage>(`/clusters/${id}/inventory?${q.toString()}`);
+  },
+  graph: (id: number, params: { namespace?: string } = {}) => {
+    const q = new URLSearchParams();
+    if (params.namespace) q.set("namespace", params.namespace);
+    const qs = q.toString();
+    return request<GraphResponse>(`/clusters/${id}/graph${qs ? `?${qs}` : ""}`);
   },
 };

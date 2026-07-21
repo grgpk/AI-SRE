@@ -7,7 +7,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.sessions import SessionMiddleware
 
-from app.api import auth, clusters, inventory
+from app.api import auth, clusters, graph, inventory
 from app.config import settings
 from app.worker.queue import close_queue
 
@@ -40,6 +40,7 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(clusters.router)
 app.include_router(inventory.router)
+app.include_router(graph.router)
 
 
 @app.get("/healthz", tags=["meta"])

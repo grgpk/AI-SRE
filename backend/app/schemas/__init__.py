@@ -76,3 +76,26 @@ class InventorySummary(BaseModel):
     pod_healthy: int
     pod_unhealthy: int
     broken_pods: list[ResourceOut]
+
+
+class GraphNode(BaseModel):
+    id: str
+    kind: str
+    name: str
+    namespace: str | None
+    healthy: bool | None
+    status_summary: str | None
+
+
+class GraphEdge(BaseModel):
+    id: str
+    source: str
+    target: str
+    kind: str  # owns | routes | selects | uses
+
+
+class GraphResponse(BaseModel):
+    cluster_id: int
+    namespaces: list[str]  # all namespaces present, for the filter dropdown
+    nodes: list[GraphNode]
+    edges: list[GraphEdge]

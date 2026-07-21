@@ -1,7 +1,7 @@
 import * as React from "react";
 import { Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Boxes, ChevronDown, LayoutGrid, LogOut, Radar, Server } from "lucide-react";
+import { Boxes, ChevronDown, LayoutGrid, LogOut, Radar, Server, Waypoints } from "lucide-react";
 import { api, type Cluster } from "@/lib/api";
 import { Spinner } from "@/components/ui/spinner";
 import { StatusDot } from "@/components/ui/status-dot";
@@ -22,12 +22,14 @@ const NAV = [
   { to: "/", label: "Overview", icon: LayoutGrid, exact: true },
   { to: "/clusters", label: "Clusters", icon: Server, exact: false },
   { to: "/inventory", label: "Inventory", icon: Boxes, exact: false },
+  { to: "/graph", label: "Topology", icon: Waypoints, exact: false },
 ] as const;
 
 const PAGE = {
   "/": { title: "Overview", note: "Live health across the selected cluster" },
   "/clusters": { title: "Clusters", note: "Connect and sync your fleet" },
   "/inventory": { title: "Inventory", note: "Every object the collector discovered" },
+  "/graph": { title: "Topology", note: "How resources depend on one another" },
 } as const;
 
 function statusTone(status: string): "ok" | "crit" | "warn" | "dim" {

@@ -50,6 +50,8 @@ KIND_SPECS: list[KindSpec] = [
         True,
     ),
     KindSpec("Deployment", "apps/v1", "apps", "list_deployment_for_all_namespaces", True),
+    KindSpec("ReplicaSet", "apps/v1", "apps", "list_replica_set_for_all_namespaces", True),
+    KindSpec("DaemonSet", "apps/v1", "apps", "list_daemon_set_for_all_namespaces", True),
     KindSpec("StatefulSet", "apps/v1", "apps", "list_stateful_set_for_all_namespaces", True),
     KindSpec("Job", "batch/v1", "batch", "list_job_for_all_namespaces", True),
     KindSpec("CronJob", "batch/v1", "batch", "list_cron_job_for_all_namespaces", True),
@@ -126,11 +128,20 @@ def _workload_health(obj: dict) -> tuple[str, bool]:
     return f"{ready}/{desired} ready", ready >= desired
 
 
+def _daemonset_health(obj: dict) -> tuple[str, bool]:
+    status = obj.get("status", {})
+    desired = status.get("desiredNumberScheduled", 0) or 0
+    ready = status.get("numberReady", 0) or 0
+    return f"{ready}/{desired} ready", ready >= desired
+
+
 def _derive_health(spec: KindSpec, obj: dict) -> tuple[str | None, bool | None]:
     if spec.kind == "Pod":
         return _pod_health(obj.get("status", {}))
-    if spec.kind in ("Deployment", "StatefulSet"):
+    if spec.kind in ("Deployment", "StatefulSet", "ReplicaSet"):
         return _workload_health(obj)
+    if spec.kind == "DaemonSet":
+        return _daemonset_health(obj)
     return None, None
 
 
